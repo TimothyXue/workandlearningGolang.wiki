@@ -1,7 +1,7 @@
-#golang signal的简单用法和docker中的应用
+# golang signal的简单用法和docker中的应用
 reference:https://gobyexample.com/signals
 
-###一、介绍
+### 一、介绍
 
 当我们用golang编写daemon程序时，有时候需要让后台进程能够接受unix信号，golang里面的singal包可以给我们提供很好的途径。那么通常使用的信号有:
 
@@ -15,7 +15,7 @@ reference:https://gobyexample.com/signals
 
 more ...
 
-###二、如何工作
+### 二、如何工作
 
 golang signal 通过发送os.Signal到一个channel来提示系统工作，当然你可以自己去编写退出前的工作，举例，推出程序的一些步骤，比如确认资源释放，channel关闭等等。那个这个channel具体是如何工作呢，这就要介绍到一个signal包里重要的function：
 
@@ -23,7 +23,7 @@ golang signal 通过发送os.Signal到一个channel来提示系统工作，当�
 
 第一个参数就是用来接受signal的channel，后面处理这个channel c 时比如<-c,可以继续执行更多自定义的逻辑代码，这样就实现了捕捉信号后执行你想要执行的逻辑；第二参数是可以触发notification的signal类型，默认情况下是接受所有类型的信号。
 
-###三、具体的例子
+### 三、具体的例子
 
     package main
 
@@ -66,7 +66,7 @@ result:
     interrupt
     exiting
 
-###四、在docker中的扩展
+### 四、在docker中的扩展
 
 docker1.6.1 版本中在docker Engine完成初始化之后，mainDaemon()中会执行这样一段代码：
 
