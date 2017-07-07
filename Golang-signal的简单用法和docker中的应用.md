@@ -17,7 +17,7 @@ more ...
 
 ### 二、如何工作
 
-golang signal 通过发送os.Signal到一个channel来提示系统工作，当然你可以自己去编写退出前的工作，举例，推出程序的一些步骤，比如确认资源释放，channel关闭等等。那个这个channel具体是如何工作呢，这就要介绍到一个signal包里重要的function：
+golang signal 通过发送os.Signal到一个channel来提示系统工作，当然你可以自己去编写退出前的工作，举例，推出程序的一些步骤，比如确认资源释放，channel关闭等等。那么这个channel具体是如何工作呢，这就要介绍到一个signal包里重要的function：
 
     func Notify(c chan<- os.Signal, sig ...os.Signal)
 
