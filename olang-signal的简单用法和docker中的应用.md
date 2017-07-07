@@ -73,6 +73,7 @@ docker1.6.1 版本中在docker Engine完成初始化之后，mainDaemon()中会�
     signal.Trap(eng.Shutdown)
 
 那么在./docker/docker/pkg/signal/trap.go中有具体实现，trap（）函数的具体作用就是注册notification channel和信号，并且执行cleanup（）行参函数，具体实现则为传入的eng.Shutdown.
+
     // * If SIGINT or SIGTERM are received, `cleanup` is called, then the process is terminated.
     // * If SIGINT or SIGTERM are repeated 3 times before cleanup is complete, then cleanup is
     // skipped and the process terminated directly.
